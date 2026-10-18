@@ -22,15 +22,15 @@ with open("aqm.jsonl", "r") as file:
             firstRecord = False
 
         if stored_hash != string_hash:
-            errors.append(f"Hash mismatch at line {lineNumber}")
+            errors.append(f"Hash mismatch at line {lineNumber}, timestamp {record['time']}")
         if seq == 1 and prevSeq > 0:
-            reboots.append(f"Device reboot at line {lineNumber}, record['time']")
+            reboots.append(f"Device reboot at line {lineNumber}, timestamp {record['time']}")
             prevSeq = 0
         if prevHash != prevRecord:
-            errors.append(f"Chain link broken at line {lineNumber}")
+            errors.append(f"Chain link broken at line {lineNumber}, timestamp {record['time']}")
         if seq != prevSeq + 1:
             gap = seq - (prevSeq + 1)
-            errors.append(f"{gap} records missing at line {lineNumber}")
+            errors.append(f"{gap} records missing at line {lineNumber}, timestamp {record['time']}")
 
         prevSeq = seq
         prevHash = stored_hash

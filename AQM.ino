@@ -41,8 +41,8 @@ void setup() {
   String lastLine = readLastLine(SD_MMC, RECORD_PATH);
   if (lastLine.length() > 0){
     JsonDocument rebootRec;
-    deserializeJson(rebootRec, lastLine):
-    const char* hashHex = doc["hash"];
+    deserializeJson(rebootRec, lastLine);
+    const char* hashHex = rebootRec["hash"];
     hexToBytes(hashHex, lastRec.hash, HASH_SIZE);
   } else {
     memcpy(lastRec.hash, GENESIS_HASH, HASH_SIZE);
