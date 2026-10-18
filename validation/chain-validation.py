@@ -1,12 +1,15 @@
 import hashlib
 import json
 
-prevSeq = 0
+errors = []
 firstRecord = True
-issue = False
+lineNumber = 0
+prevSeq = 0
+reboots = []
 
 with open("aqm.jsonl", "r") as file:                                                                                        
     for line in file:
+        lineNumber += 1
         record = json.loads(line)
         seq = record["seq"]
         prevRecord = record["prev"]
@@ -18,22 +21,28 @@ with open("aqm.jsonl", "r") as file:
             prevHash = record["prev"]
             firstRecord = False
 
-        if stored_hash == string_hash:
-            if seq == (prevSeq + 1) and prevHash == prevRecord:
-                prevSeq += 1
-                prevHash = stored_hash
-            elif seq == 1:
-                print(f"Chain restarts after line {prevSeq}")
-                issue = True
-                break
-            else:
-                print(f"Chain severed between lines {prevSeq} and {seq}")
-                issue = True
-                break
-        else: 
-            print(f"Hash mismatch at line {seq}")
-            issue = True
-            break
+        if stored_hash != string_hash:
+            errors.append(f"Hash mismatch at line {lineNumber}")
+        if seq == 1 and prevSeq > 0:
+            reboots.append(f"Device reboot at line {lineNumber}, record['time']")
+            prevSeq = 0
+        if prevHash != prevRecord:
+            errors.append(f"Chain link broken at line {lineNumber}")
+        if seq != prevSeq + 1:
+            gap = seq - (prevSeq + 1)
+            errors.append(f"{gap} records missing at line {lineNumber}")
 
-if issue == False:
-    print(f"{seq} lines validated. No Tamper Evident.")
+        prevSeq = seq
+        prevHash = stored_hash
+
+if reboots:
+    print(f"{len(reboots)} reboots detected:")
+    for reboot in reboots:
+        print(f"{reboot}")
+if errors:
+    print(f"{len(errors)} issues detected:")
+    for error in errors:
+        print(f"{error}")
+else:
+    print(f"{lineNumber} line chain validated. No tamper detected")
+

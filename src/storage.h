@@ -6,5 +6,6 @@
 
 void sdBegin();
 void appendFile(fs::FS &fs, const char *path, const char *message);
+String readLastLine(fs::FS &fs, const char *path);
 
 #endif

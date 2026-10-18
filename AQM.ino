@@ -37,7 +37,17 @@ void setup() {
   hashToHex(imeiHash, imeiHex);
   strncpy(deviceId, imeiHex, 8);
 
-  memcpy(lastRec.hash, GENESIS_HASH, HASH_SIZE);
+  //chain restoration from boot
+  String lastLine = readLastLine(SD_MMC, RECORD_PATH);
+  if (lastLine.length() > 0){
+    JsonDocument rebootRec;
+    deserializeJson(rebootRec, lastLine):
+    const char* hashHex = doc["hash"];
+    hexToBytes(hashHex, lastRec.hash, HASH_SIZE);
+  } else {
+    memcpy(lastRec.hash, GENESIS_HASH, HASH_SIZE);
+  }
+
 }
 
 void loop() {

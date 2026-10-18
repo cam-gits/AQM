@@ -19,3 +19,9 @@ void hashToHex(const uint8_t *hash, char *hexOut) {
   }
   hexOut[HASH_SIZE * 2] = '\0';
 }
+
+void hexToBytes(const char *hex, uint8_t *bytes, size_t len){
+  for (size_t i = 0; i < len; i++){
+    sscanf(hex + (i * 2), "%02hhx", &bytes[i]);
+  }
+}
