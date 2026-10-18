@@ -50,18 +50,21 @@ void sdBegin(){
             delay(1000);
         }
     }
-        Serial.print("SD_MMC Card Type: ");
-    if (cardType == CARD_MMC) {
-        Serial.println("MMC");
-    } else if (cardType == CARD_SD) {
-        Serial.println("SDSC");
-    } else if (cardType == CARD_SDHC) {
-        Serial.println("SDHC");
-    } else {
-        Serial.println("UNKNOWN");
+    
+}
+
+String readLastLine(fs::FS &fs, const char *path) {
+    File file = fs.open(path, FILE_READ);
+
+    if (!file) return "";
+
+    String lastLine = "";
+    while (file.available()){
+        String line = file.readStringUntil('\n');
+        line.trim();
+        if (line.length() > 0) lastLine = line;
     }
 
-    uint64_t cardSize = SD_MMC.cardSize() / (1024 * 1024);
-    Serial.printf("SD_MMC Card Size: %lluMB\n", cardSize);
-    
+    file.close();
+    return lastLine;
 }
