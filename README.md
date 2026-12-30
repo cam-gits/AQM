@@ -12,8 +12,7 @@ Air quality data collection which is affordable and accessible as a community mo
 | GoodDisplay GDEY027T91  | Low-power 2.7" E-Paper display  |
 | DESPI-C02  | Display Adapter Board |
 | 18650 battery  | Power source  |
-| Rotary Encoder (stretch) | User Navigation  |
-| ATECC608A (stretch)  | Hardware key storage for cryptographic signing  |
+| KY-040 Rotary Encoder | User Navigation  |
 
 
 <img width="722" height="509" alt="hardware block diagram" src="https://github.com/user-attachments/assets/c7a77ed4-a788-44d2-9fd5-984bd49e4590" />
@@ -21,7 +20,7 @@ Air quality data collection which is affordable and accessible as a community mo
 ## Wiring
 
 <table>
-<tr><th>Display</th><th>GPS Modem</th><th>SEN55 </th><th>SD Reader</th></tr>
+<tr><th>Display</th><th>GPS Modem</th><th>Rotary Encoder </th><th>SEN55 </th><th>SD Reader</th></tr>
 <tr><td>
 
 | DESPI-C02  | Pin |
@@ -47,7 +46,7 @@ Air quality data collection which is affordable and accessible as a community mo
 
 </td><td>
 
-| Rotary Encoder  | Pin |
+| KY-040  | Pin |
 | ------------- | ------------- |
 | SW  | 12  |
 | DT  | 11  |
