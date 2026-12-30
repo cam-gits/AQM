@@ -25,6 +25,7 @@ void setup() {
 
   if (gpsBegin() == false) {
     Serial.println("GPS Initialising");
+    showBoot("GPS Initialising");
     while (1) delay(5000);
   }
 
@@ -95,6 +96,7 @@ void loop() {
     hashToHex(rec.hash, hex);
     Serial.print("\nHash: ");
     Serial.println(hex);
+    showReading(rec);
 
     lastRec = rec;
   }

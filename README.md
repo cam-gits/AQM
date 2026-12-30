@@ -29,7 +29,7 @@ Air quality data collection which is affordable and accessible as a community mo
 | Busy  | 9  |
 | RST  | 45  |
 | DC  | 0  |
-| CS  | 6  |
+| CS  | 14  |
 | CLK  | 3  |
 | DIN  | 46  |
 | GND  | GND  |
@@ -44,6 +44,16 @@ Air quality data collection which is affordable and accessible as a community mo
 | PWR  | 41  |
 | RXD  | 4  |
 | TXD  | 5  |
+
+</td><td>
+
+| Rotary Encoder  | Pin |
+| ------------- | ------------- |
+| SW  | 12  |
+| DT  | 11  |
+| CLK  | 10  |
+| GND  | GND  |
+| PWR  | 3V3  |
 
 </td><td>
 
@@ -98,20 +108,19 @@ The records are hashed and linked in a chain to provide tamper evidence across a
 - [x] SHA-256 hash chaining with mbedTLS
 - [x] JSON record serialisation with ArduinoJson
 - [x] Storage to MicroSD
+- [x] Chain recovery on boot
+- [x] Refined error handling
+- [x] Chain validation tool
 
 **In progress:**
-- [ ] Chain validation tool
 - [ ] E-paper display integration
+- [ ] Display views & rotary encoder display mode switching
 
 **Planned:**
-- [ ] Data Visualisations
-- [ ] Display views & rotary encoder display mode switching 
-- [ ] Refined error handling
-- [ ] Chain recovery on boot
+- [ ] Data Visualisations 
 - [ ] 3D-printed weather-resistant enclosure
 - [ ] Field & reliability testing
 - [ ] Performance tuning
 
 **Stretch:**
-- [ ] Companion app
-- [ ] ATECC608A hardware key storage for cryptographic signing
+- [ ] Companion webapp
