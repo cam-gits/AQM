@@ -17,4 +17,17 @@
 #define SEN55_SDA            (1)
 #define SEN55_SCL            (2)
 
+//Display
+#define EPD_BUSY             (9)
+#define EPD_RST              (45)
+#define EPD_DC               (0)
+#define EPD_CS               (14)
+#define EPD_CLK              (3)
+#define EPD_MOSI             (46)
+
+//Encoder
+#define ENC_SW               (12)
+#define ENC_DT               (11)
+#define ENC_CLK              (10)
+
 #endif

@@ -5,6 +5,7 @@
 #include <SD_MMC.h>
 #include <TinyGsmClient.h>
 
+#include "src/display.h"
 #include "src/GPS.h"
 #include "src/hashing.h"
 #include "src/pins.h"
@@ -14,15 +15,17 @@
 
 record lastRec = {};
 int seqCounter = 0;
-char deviceId[9] = {0}; 
+char deviceId[9] = { 0 };
 TinyGsm modem(SerialAT);
 
 void setup() {
   Serial.begin(115200);
+  displayBegin(); 
+  showBoot("Booting...");
 
-  if(gpsBegin() == false){
+  if (gpsBegin() == false) {
     Serial.println("GPS Initialising");
-    while (1) delay (5000);
+    while (1) delay(5000);
   }
 
   //SD to boot after GPS, needs to set working voltage after modem power cycle
@@ -39,7 +42,7 @@ void setup() {
 
   //chain restoration from boot
   String lastLine = readLastLine(SD_MMC, RECORD_PATH);
-  if (lastLine.length() > 0){
+  if (lastLine.length() > 0) {
     JsonDocument rebootRec;
     deserializeJson(rebootRec, lastLine);
     const char* hashHex = rebootRec["hash"];
@@ -47,14 +50,13 @@ void setup() {
   } else {
     memcpy(lastRec.hash, GENESIS_HASH, HASH_SIZE);
   }
-
 }
 
 void loop() {
   GpsReading gps;
   Sen55Reading sen;
 
-  if (gpsRead(gps)){
+  if (gpsRead(gps)) {
 
     record rec = {};
     char hex[HASH_SIZE * 2 + 1];
@@ -72,7 +74,7 @@ void loop() {
     rec.sec = gps.sec;
     memcpy(rec.previousHash, lastRec.hash, HASH_SIZE);
 
-    if (senRead(sen)){
+    if (senRead(sen)) {
       rec.pm1p0 = sen.pm1p0;
       rec.pm2p5 = sen.pm2p5;
       rec.pm10p0 = sen.pm10p0;
@@ -80,7 +82,8 @@ void loop() {
       rec.temperature = sen.temperature;
     }
 
-    size_t jsonLen = serialiseRecordJson(rec, serialised, sizeof(serialised), false); hashRecord((uint8_t *)serialised, jsonLen, rec.hash);
+    size_t jsonLen = serialiseRecordJson(rec, serialised, sizeof(serialised), false);
+    hashRecord((uint8_t*)serialised, jsonLen, rec.hash);
 
     char jsonForStorage[512];
     serialiseRecordJson(rec, jsonForStorage, sizeof(jsonForStorage), true);
@@ -95,6 +98,6 @@ void loop() {
 
     lastRec = rec;
   }
-  
+
   delay(5000);
 }
