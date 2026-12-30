@@ -10,16 +10,16 @@
 GxEPD2_BW<GxEPD2_270_GDEY027T91, GxEPD2_270_GDEY027T91::HEIGHT> display(                                            
     GxEPD2_270_GDEY027T91(EPD_CS, EPD_DC, EPD_RST, EPD_BUSY));                                                        
     // Rotation 1: 264 wide x 176 high. Title stays fixed; only this box refreshes.                                     
-    static const uint16_t BOX_X = 0, BOX_Y = 30, BOX_W = 264, BOX_H = 146;                                              
+    static const uint16_t BOX_X = 0, BOX_Y = 32, BOX_W = 264, BOX_H = 144;                                           
     static const uint16_t PARTIALS_PER_FULL = 20;                                                                       
     static uint16_t partialCount = PARTIALS_PER_FULL; // first reading = full refresh                                   
     static void drawFrame() {                                                                                           
-    display.fillRect(BOX_X, 0, BOX_W, BOX_Y - 1, GxEPD_WHITE);                                                        
-    display.setFont(&FreeMonoBold12pt7b);                                                                             
-    display.setCursor(4, 22);                                                                                         
-    display.print("AQM   PM ug/m3");                                                                                  
-    display.drawHorizontalLine(0, BOX_Y - 1, BOX_W, GxEPD_BLACK);                                                     
-}     
+        display.fillRect(BOX_X, 0, BOX_W, BOX_Y - 1, GxEPD_WHITE);
+        display.setFont(&FreeMonoBold12pt7b);
+        display.setCursor(4, 22);
+        display.print("AQM   PM ug/m3");
+        display.drawFastHLine(0, BOX_Y - 1, BOX_W, GxEPD_BLACK);
+    }     
 
 void displayBegin() {                                                                                               
     SPI.begin(EPD_CLK, -1, EPD_MOSI, EPD_CS);
