@@ -4,6 +4,7 @@
 #include <SPI.h>
 #include <GxEPD2_BW.h>
 #include <Fonts/FreeMonoBold12pt7b.h>
+#include <Fonts/FreeMonoBold18pt7b.h>
 #include <Fonts/FreeMonoBold24pt7b.h>
 
 // GDEY027T91 176x264, SSD1680                                                                                      
@@ -24,29 +25,30 @@ GxEPD2_BW<GxEPD2_270_GDEY027T91, GxEPD2_270_GDEY027T91::HEIGHT> display(
 void displayBegin() {                                                                                               
     SPI.begin(EPD_CLK, -1, EPD_MOSI, EPD_CS);
     display.init();
-    display.setRotation(1);                                                                                           
+    display.setRotation(1);
+    display.setTextColor(GxEPD_BLACK);
 } 
 
 static void drawValues(const record &rec) {                                                                         
-    char line[40];                                                                                                    
-    display.fillRect(BOX_X, BOX_Y, BOX_W, BOX_H, GxEPD_WHITE); // blank the box
-    display.setFont(&FreeMonoBold24pt7b);                                                                             
-    display.setCursor(BOX_X + 4, BOX_Y + 38);                                                                         
-    snprintf(line, sizeof(line), "PM2.5 %-6.1f", rec.pm2p5);   // pad blanks old digits                               
-    display.print(line);                                                                                              
-    display.setFont(&FreeMonoBold12pt7b);                                                                             
-    display.setCursor(BOX_X + 4, BOX_Y + 64);                                                                         
-    snprintf(line, sizeof(line), "PM1.0 %-6.1f PM10 %-6.1f", rec.pm1p0, rec.pm10p0);
-    display.print(line);                                                                                              
-    display.setCursor(BOX_X + 4, BOX_Y + 86);                                                                         
-    snprintf(line, sizeof(line), "Temp %-5.1f C  RH %-5.1f %%", rec.temperature, rec.humidity);                       
+    char line[40];
+    display.fillRect(BOX_X, BOX_Y, BOX_W, BOX_H, GxEPD_WHITE);
+    display.setFont(&FreeMonoBold18pt7b);
+    display.setCursor(BOX_X + 4, BOX_Y + 36);
+    snprintf(line, sizeof(line), "PM2.5 %-6.1f", rec.pm2p5);
     display.print(line);
-    display.setCursor(BOX_X + 4, BOX_Y + 108);                                                                        
-    snprintf(line, sizeof(line), "#%-6d %02d:%02d:%02d", rec.seq, rec.hour, rec.min, rec.sec);                        
-    display.print(line);                                                                                              
-    display.setCursor(BOX_X + 4, BOX_Y + 130);                                                                        
-    snprintf(line, sizeof(line), "%.4f %.4f", rec.lat, rec.lon);                                                      
-    display.print(line);                                                                                              
+    display.setFont(&FreeMonoBold12pt7b);
+    display.setCursor(BOX_X + 4, BOX_Y + 58);
+    snprintf(line, sizeof(line), "PM1.0 %-6.1f", rec.pm1p0);
+    display.print(line);
+    display.setCursor(BOX_X + 4, BOX_Y + 80);
+    snprintf(line, sizeof(line), "PM10  %-6.1f", rec.pm10p0);
+    display.print(line);
+    display.setCursor(BOX_X + 4, BOX_Y + 102);
+    snprintf(line, sizeof(line), "%-5.1f C  RH %-5.1f %%", rec.temperature, rec.humidity);
+    display.print(line);
+    display.setCursor(BOX_X + 4, BOX_Y + 124);
+    snprintf(line, sizeof(line), "#%-6d %02d:%02d", rec.seq, rec.hour, rec.min);
+    display.print(line);
 }                                                                                                                   
                                                                                                                   
 void showBoot(const char *msg) {                                                                                    
