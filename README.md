@@ -110,13 +110,13 @@ The records are hashed and linked in a chain to provide tamper evidence across a
 - [x] Chain recovery on boot
 - [x] Refined error handling
 - [x] Chain validation tool
+- [x] E-paper display integration
 
 **In progress:**
-- [ ] E-paper display integration
 - [ ] Display views & rotary encoder display mode switching
+- [ ] Data Visualisations
 
 **Planned:**
-- [ ] Data Visualisations 
 - [ ] 3D-printed weather-resistant enclosure
 - [ ] Field & reliability testing
 - [ ] Performance tuning
